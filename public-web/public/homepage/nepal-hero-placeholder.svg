@@ -1,0 +1,19 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" rx="48" fill="#DDF7FB"/>
+  <rect x="80" y="90" width="1040" height="720" rx="36" fill="url(#paint0_linear_1_2)"/>
+  <circle cx="258" cy="276" r="92" fill="#2DC4D4" fill-opacity="0.18"/>
+  <circle cx="920" cy="230" r="140" fill="#2DC4D4" fill-opacity="0.12"/>
+  <path d="M202 626C297.333 466 386.667 386 470 386C553.333 386 630.667 446 702 566C734 621.333 771.333 649 814 649C859.333 649 920.667 597 998 493" stroke="#2DC4D4" stroke-width="18" stroke-linecap="round"/>
+  <path d="M174 678C253.333 592 329.333 549 402 549C452.667 549 516 579 592 639C643.333 680.333 693.333 701 742 701C818 701 911.333 635.667 1022 505" stroke="#123250" stroke-opacity="0.22" stroke-width="12" stroke-linecap="round"/>
+  <rect x="170" y="154" width="276" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.78"/>
+  <rect x="170" y="220" width="408" height="76" rx="24" fill="#FFFFFF" fill-opacity="0.92"/>
+  <rect x="170" y="318" width="334" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.68"/>
+  <rect x="170" y="606" width="220" height="84" rx="28" fill="#FFFFFF" fill-opacity="0.88"/>
+  <rect x="412" y="606" width="232" height="84" rx="28" fill="#FFFFFF" fill-opacity="0.76"/>
+  <defs>
+    <linearGradient id="paint0_linear_1_2" x1="600" y1="90" x2="600" y2="810" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F9FEFF"/>
+      <stop offset="1" stop-color="#E9FBFE"/>
+    </linearGradient>
+  </defs>
+</svg>
