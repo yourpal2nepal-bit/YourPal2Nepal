@@ -24,6 +24,9 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <Link href="/waitlist" className="site-nav-cta">
+            Join waitlist
+          </Link>
         </nav>
       </div>
     </header>

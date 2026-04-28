@@ -5,9 +5,9 @@ import { createMetadata } from "@/lib/site";
 import { getHomepageContent } from "@/lib/website-content";
 
 export const metadata = createMetadata({
-  title: "Discover Nepal beautifully",
+  title: "Find your people in Nepal",
   description:
-    "A premium launch website for YourPal2Nepal with waitlist signup, product story, preview sections, and blog architecture.",
+    "Discover experiences, events, and communities in Nepal that help you feel connected, not just informed.",
   path: "/",
 });
 

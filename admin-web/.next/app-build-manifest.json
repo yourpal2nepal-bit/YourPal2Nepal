@@ -21,15 +21,15 @@
       "static/chunks/main-app.js",
       "static/chunks/app/(dashboard)/dashboard/page.js"
     ],
-    "/(dashboard)/website/blogs/page": [
+    "/login/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/(dashboard)/website/blogs/page.js"
+      "static/chunks/app/login/page.js"
     ],
-    "/(dashboard)/website/blogs/[id]/page": [
+    "/(dashboard)/website/home/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/(dashboard)/website/blogs/[id]/page.js"
+      "static/chunks/app/(dashboard)/website/home/page.js"
     ]
   }
 }

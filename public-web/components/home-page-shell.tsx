@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { BlogPost } from "@/lib/blog";
 import { LoadingScreen } from "@/components/loading-screen";
+import { WaitlistForm } from "@/components/waitlist-form";
 import type { HomepageContent } from "@/lib/website-content";
 
 type HomePageShellProps = {
@@ -14,34 +15,8 @@ type HomePageShellProps = {
   loadingVariant?: "brand" | "light";
 };
 
-function AppleBadgeIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="store-badge-icon">
-      <path
-        d="M15.2 3.2c-.8.9-1.3 2-1.2 3.2 1.1.1 2.3-.5 3.1-1.4.8-.8 1.3-2 1.2-3.1-1.2 0-2.3.5-3.1 1.3Zm3.1 9.1c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.7-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.2-1.6 2.7-.4 6.8 1.2 9 0 .9 1.4 2.7 2.8 2.6 1.3-.1 1.8-.8 3.4-.8s2 .8 3.4.8c1.4 0 2.3-1.3 2.8-2.2.6-.9.8-1.8.8-1.8-.1 0-2.9-1.1-2.9-4.7Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
-function PlayBadgeIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="store-badge-icon">
-      <path d="M4.6 3.8c-.3.3-.6.8-.6 1.6v13.1c0 .8.3 1.3.6 1.6l9.4-8.2L4.6 3.8Z" fill="#34A853" />
-      <path d="m16.9 14.7-2.9-2.6 2.9-2.5 3.5 2c1 .6 1 .9 0 1.5l-3.5 1.6Z" fill="#FBBC04" />
-      <path d="M4.6 20.1c.4.4 1 .4 1.8 0l10.5-5.4-2.9-2.6-9.4 8Z" fill="#EA4335" />
-      <path d="m4.6 3.8 9.4 8.1 2.9-2.5L6.4 4c-.8-.4-1.4-.4-1.8-.1Z" fill="#4285F4" />
-    </svg>
-  );
-}
-
 function getText(value: string | string[] | undefined) {
   return typeof value === "string" ? value : "";
-}
-
-function getList(value: string | string[] | undefined) {
-  return Array.isArray(value) ? value : [];
 }
 
 function normalizeCreatorsHref(value: string) {
@@ -58,9 +33,23 @@ function normalizeVendorsHref(value: string) {
   return value;
 }
 
-function getAudienceLabel(label: string) {
-  return label === "Returnees" ? "Nepali diaspora" : label;
-}
+const comingCards = [
+  {
+    title: "Experiences",
+    body: "Book curated local experiences with real people across Nepal.",
+    href: "/waitlist",
+  },
+  {
+    title: "Events",
+    body: "See what is happening soon, from social meetups to focused sessions.",
+    href: "/waitlist",
+  },
+  {
+    title: "Communities",
+    body: "Find your people by interest, city, and vibe. Stay connected after arrival.",
+    href: "/waitlist",
+  },
+] as const;
 
 export function HomePageShell({
   featuredPosts,
@@ -71,44 +60,6 @@ export function HomePageShell({
   const [isLoadingVisible, setIsLoadingVisible] = useState(initialShowLoading);
   const [isLoadingExiting, setIsLoadingExiting] = useState(false);
 
-  const audienceTypes = getList(content.identityStrip.items);
-  const problemPoints = getList(content.problem.bullets);
-  const differenceBullets = getList(content.differentiation.bullets);
-  const features = [
-    {
-      emoji: "△",
-      label: getText(content.solution.card_1_label),
-      title: getText(content.solution.card_1_title),
-      description: getText(content.solution.card_1_description),
-    },
-    {
-      emoji: "○",
-      label: getText(content.solution.card_2_label),
-      title: getText(content.solution.card_2_title),
-      description: getText(content.solution.card_2_description),
-    },
-    {
-      emoji: "✦",
-      label: getText(content.solution.card_3_label),
-      title: getText(content.solution.card_3_title),
-      description: getText(content.solution.card_3_description),
-    },
-  ];
-  const steps = [
-    {
-      number: getText(content.howItWorks.step_1_number),
-      title: getText(content.howItWorks.step_1_title),
-    },
-    {
-      number: getText(content.howItWorks.step_2_number),
-      title: getText(content.howItWorks.step_2_title),
-    },
-    {
-      number: getText(content.howItWorks.step_3_number),
-      title: getText(content.howItWorks.step_3_title),
-    },
-  ];
-
   useEffect(() => {
     if (!initialShowLoading) {
       return;
@@ -117,11 +68,11 @@ export function HomePageShell({
     const exitTimer = window.setTimeout(() => {
       setIsLoadingExiting(true);
       document.cookie = "ypn_launch_seen=1; path=/; max-age=86400";
-    }, 1700);
+    }, 1600);
 
     const removeTimer = window.setTimeout(() => {
       setIsLoadingVisible(false);
-    }, 2200);
+    }, 2100);
 
     return () => {
       window.clearTimeout(exitTimer);
@@ -132,10 +83,7 @@ export function HomePageShell({
   return (
     <div className={`home-launch-shell ${isLoadingVisible ? "home-launch-shell-locked" : ""}`}>
       {isLoadingVisible ? (
-        <LoadingScreen
-          phase={isLoadingExiting ? "exiting" : "entering"}
-          variant={loadingVariant}
-        />
+        <LoadingScreen phase={isLoadingExiting ? "exiting" : "entering"} variant={loadingVariant} />
       ) : null}
 
       <div
@@ -143,226 +91,102 @@ export function HomePageShell({
           isLoadingVisible ? "home-launch-content-hidden" : "home-launch-content-visible"
         }`}
       >
-        <section className="hero-section hero-section-conversion">
-          <div className="shell hero-grid hero-grid-conversion">
-            <div className="hero-copy">
-              <h1>{getText(content.hero.headline)}</h1>
-              <p className="hero-description">{getText(content.hero.description)}</p>
+        <section className="brand-hero">
+          <div className="shell brand-hero-grid">
+            <div className="brand-hero-copy">
+              <p className="eyebrow">YourPal2Nepal</p>
+              <h1>Find your people in Nepal.</h1>
+              <p className="brand-hero-subcopy">
+                Discover experiences, events, and communities that help you feel connected, not just informed.
+              </p>
 
-              <div className="hero-actions">
-                <Link className="primary-button" href={getText(content.hero.primary_cta_href) || "/waitlist"}>
-                  {getText(content.hero.primary_cta_label)}
+              <div className="brand-hero-actions">
+                <Link className="primary-button" href="/waitlist">
+                  Join the waitlist
                 </Link>
-                <a
-                  className="secondary-button"
-                  href={getText(content.hero.secondary_cta_href) || "#identity-strip"}
-                >
-                  {getText(content.hero.secondary_cta_label)}
+                <a className="secondary-button" href="#whats-coming">
+                  See what&apos;s coming
                 </a>
               </div>
 
-              <p className="hero-microproof">{getText(content.hero.trust_line)}</p>
-
-              <div className="hero-store-row hero-store-row-inline" aria-label="App launch platforms">
-                <div className="store-badge store-badge-platform">
-                  <AppleBadgeIcon />
-                  <div className="store-badge-copy">
-                    <span>Coming soon to</span>
-                    <strong>App Store</strong>
-                  </div>
-                </div>
-                <div className="store-badge store-badge-platform">
-                  <PlayBadgeIcon />
-                  <div className="store-badge-copy">
-                    <span>Coming soon to</span>
-                    <strong>Google Play</strong>
-                  </div>
-                </div>
-              </div>
+              <p className="brand-store-line">Coming soon to App Store and Google Play</p>
             </div>
 
-            <div className="hero-side-stack">
-              <div className="hero-visual-card">
-                <div className="hero-visual-frame">
-                  <Image
-                    src={getText(content.heroVisual.image_url)}
-                    alt={getText(content.heroVisual.image_alt)}
-                    fill
-                    className="hero-visual-image"
-                    priority
-                  />
-                </div>
-
-                <div className="hero-visual-meta">
-                  <p className="preview-meta">{getText(content.heroVisual.eyebrow)}</p>
-                  <h3>{getText(content.heroVisual.headline)}</h3>
-                  <p>{getText(content.heroVisual.description)}</p>
-                </div>
+            <article className="brand-hero-visual">
+              <div className="brand-hero-image-wrap">
+                <Image
+                  src={getText(content.heroVisual.image_url) || "/images/nepal/nepal-hero-placeholder.svg"}
+                  alt={getText(content.heroVisual.image_alt) || "YourPal2Nepal community preview"}
+                  fill
+                  priority
+                  className="brand-hero-image"
+                />
               </div>
-            </div>
+              <div className="brand-hero-visual-copy">
+                <p className="preview-meta">{getText(content.heroVisual.eyebrow) || "Community-first"}</p>
+                <h3>{getText(content.heroVisual.headline) || "Travel with people, not just plans."}</h3>
+                <p>
+                  {getText(content.heroVisual.description) ||
+                    "A calmer way to discover Nepal through trusted local experiences and communities."}
+                </p>
+              </div>
+            </article>
           </div>
         </section>
 
-        <section className="section section-tight" id="identity-strip">
+        <section className="brand-section" id="waitlist">
           <div className="shell">
-            <div className="identity-strip">
-              <span className="identity-strip-label">{getText(content.identityStrip.label)}</span>
-              {audienceTypes.map((item) => (
-                <span key={item} className="identity-pill">
-                  {getAudienceLabel(item)}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="shell split-section problem-section-grid">
-            <div className="section-heading section-heading-compact">
-              <p className="eyebrow">{getText(content.problem.eyebrow)}</p>
-              <h2>{getText(content.problem.headline)}</h2>
-            </div>
-
-            <div className="problem-minimal-card">
-              <ul className="problem-bullet-list">
-                {problemPoints.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className="problem-closing-line">{getText(content.problem.closing)}</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="section section-soft">
-          <div className="shell">
-            <div className="feature-header">
-              <div className="section-heading section-heading-compact">
-                <p className="eyebrow">{getText(content.solution.eyebrow)}</p>
-                <h2>{getText(content.solution.headline)}</h2>
+            <article className="brand-waitlist-card">
+              <div className="brand-waitlist-heading">
+                <p className="eyebrow">Early access</p>
+                <h2>Get invited first.</h2>
+                <p>Join the first wave of travelers, expats, and locals shaping this community.</p>
               </div>
-              <p className="feature-header-copy">{getText(content.solution.subtext)}</p>
-            </div>
+              <WaitlistForm buttonLabel="Join the waitlist" />
+            </article>
+          </div>
+        </section>
 
-            <div className="feature-grid-varied">
-              {features.map((feature, index) => (
-                <article
-                  key={feature.label}
-                  className={`feature-card feature-card-${index === 1 ? "accent" : "default"}`}
-                >
-                  <div className="feature-icon-wrap" aria-hidden="true">
-                    <span>{feature.emoji}</span>
-                  </div>
-                  <p className="preview-meta">{feature.label}</p>
-                  <h3>{feature.title}</h3>
-                  <p>{feature.description}</p>
+        <section className="brand-section" id="whats-coming">
+          <div className="shell">
+            <div className="brand-heading">
+              <p className="eyebrow">What&apos;s coming</p>
+              <h2>One simple app, three clear layers.</h2>
+            </div>
+            <div className="brand-coming-grid">
+              {comingCards.map((card) => (
+                <article key={card.title} className="brand-coming-card">
+                  <h3>{card.title}</h3>
+                  <p>{card.body}</p>
+                  <Link href={card.href} className="text-link-brand">
+                    Join waitlist
+                  </Link>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="section">
-          <div className="shell difference-panel">
-            <div className="difference-intro">
-              <p className="eyebrow">{getText(content.differentiation.eyebrow)}</p>
-              <h2>{getText(content.differentiation.headline)}</h2>
-              <p>{getText(content.differentiation.body)}</p>
-            </div>
-
-            <div className="difference-list difference-list-single">
-              {differenceBullets.map((item) => (
-                <div key={item} className="difference-item">
-                  <span className="difference-marker" />
-                  <p>{item}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section section-soft">
-          <div className="shell founder-story-grid">
-            <div className="founder-story-card">
-              <p className="eyebrow">{getText(content.founderPreview.eyebrow)}</p>
-              <h2>{getText(content.founderPreview.headline)}</h2>
-              <p>{getText(content.founderPreview.intro)}</p>
-            </div>
-
-            <div className="founder-story-copy">
-              <p>{getText(content.founderPreview.line_1)}</p>
-              <p>{getText(content.founderPreview.line_2)}</p>
-              <p>{getText(content.founderPreview.line_3)}</p>
-              <Link
-                className="text-link-brand"
-                href={getText(content.founderPreview.link_href) || "/about"}
-              >
-                {getText(content.founderPreview.link_label)}
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="section">
+        <section className="brand-section brand-section-soft" id="blog-preview">
           <div className="shell">
-            <div className="section-heading section-heading-centered">
-              <p className="eyebrow">{getText(content.howItWorks.eyebrow)}</p>
-              <h2>{getText(content.howItWorks.headline)}</h2>
-            </div>
-
-            <div className="steps-row">
-              {steps.map((step) => (
-                <div key={step.number} className="step-card">
-                  <span className="step-number">{step.number}</span>
-                  <h3>{step.title}</h3>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section section-soft">
-          <div className="shell early-access-banner">
-            <div>
-              <p className="eyebrow">{getText(content.earlyWave.eyebrow)}</p>
-              <h2>{getText(content.earlyWave.headline)}</h2>
-              <p>{getText(content.earlyWave.body)}</p>
-            </div>
-
-            <div className="early-access-actions">
-              <Link className="primary-button" href={getText(content.earlyWave.cta_href) || "/waitlist"}>
-                {getText(content.earlyWave.cta_label)}
-              </Link>
-              <p className="early-access-note">{getText(content.earlyWave.note)}</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="section" id="blog-preview">
-          <div className="shell split-section blog-preview-section">
-            <div className="section-heading section-heading-compact">
-              <p className="eyebrow">{getText(content.finalCta.eyebrow)}</p>
-              <h2>{getText(content.finalCta.headline)}</h2>
-              <p>{getText(content.finalCta.body)}</p>
-              <div className="hero-actions">
-                <Link className="primary-button" href={getText(content.finalCta.primary_cta_href) || "/waitlist"}>
-                  {getText(content.finalCta.primary_cta_label)}
-                </Link>
-                <Link className="secondary-button" href={getText(content.finalCta.secondary_cta_href) || "/blog"}>
-                  {getText(content.finalCta.secondary_cta_label)}
-                </Link>
+            <div className="brand-heading brand-heading-row">
+              <div>
+                <p className="eyebrow">From the blog</p>
+                <h2>Real context before you land in Nepal.</h2>
               </div>
+              <Link href="/blog" className="secondary-button">
+                See all posts
+              </Link>
             </div>
-
-            <div className="blog-preview-list">
+            <div className="brand-blog-grid">
               {featuredPosts.map((post) => (
-                <Link key={post.slug} href={`/blog/${post.slug}`} className="blog-preview-card">
-                  <div className="blog-preview-card-image">
+                <Link key={post.slug} href={`/blog/${post.slug}`} className="brand-blog-card">
+                  <div className="brand-blog-card-image-wrap">
                     <Image
                       src={post.coverImageUrl || "/images/nepal/nepal-hero-placeholder.svg"}
                       alt={post.coverImageAlt || post.title}
                       fill
-                      className="blog-preview-card-image-media"
+                      className="brand-blog-card-image"
                     />
                   </div>
                   <p className="preview-meta">
@@ -376,7 +200,23 @@ export function HomePageShell({
           </div>
         </section>
 
-        <section className="section">
+        <section className="brand-section">
+          <div className="shell brand-about-card">
+            <div>
+              <p className="eyebrow">Founder note</p>
+              <h2>Built from lived experience in Nepal.</h2>
+              <p>
+                YourPal2Nepal is designed to help people feel they belong faster, through better discovery and real
+                communities.
+              </p>
+            </div>
+            <Link href="/about" className="primary-button">
+              Read our mission
+            </Link>
+          </div>
+        </section>
+
+        <section className="brand-section">
           <div className="shell">
             <div className="host-vendor-section">
               <div className="section-heading section-heading-compact host-vendor-heading">
@@ -419,3 +259,4 @@ export function HomePageShell({
     </div>
   );
 }
+

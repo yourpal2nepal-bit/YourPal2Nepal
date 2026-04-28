@@ -5,13 +5,11 @@ import Image from "next/image";
 type LoadingScreenProps = {
   phase?: "entering" | "exiting";
   variant?: "brand" | "light";
-  subtitle?: string;
 };
 
 export function LoadingScreen({
   phase = "entering",
   variant = "brand",
-  subtitle = "Launching soon",
 }: LoadingScreenProps) {
   return (
     <div
@@ -40,9 +38,6 @@ export function LoadingScreen({
             />
           </div>
         </div>
-
-        <p className="loading-subtitle">{subtitle}</p>
-        <span className="loading-pulse-dot" />
       </div>
     </div>
   );
